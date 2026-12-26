@@ -1,0 +1,17 @@
+# Generated educational TLS material — NEVER commit private keys or certificate directories
+certificates/
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+*.pem
+
+# Local environment and build artefacts
+.env
+node_modules/
+frontend/dist/
+frontend/.vite/
+__pycache__/
+*.log
+.DS_Store

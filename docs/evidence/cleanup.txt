@@ -1,0 +1,31 @@
+Actual runtime and cleanup; assignment-specific Compose project only.
+Sat Dec 26 01:06:14 PM UTC 2026
+NAME                         IMAGE                               COMMAND                  SERVICE    CREATED          STATUS          PORTS
+rikkei-ss11-bai03-backend    rikkei-ss11-bai03-backend:latest    "docker-entrypoint.s…"   backend    24 minutes ago   Up 24 minutes
+rikkei-ss11-bai03-frontend   rikkei-ss11-bai03-frontend:latest   "docker-entrypoint.s…"   frontend   24 minutes ago   Up 24 minutes
+rikkei-ss11-bai03-nginx      nginx:1.30.9-alpine                 "/docker-entrypoint.…"   nginx      24 minutes ago   Up 24 minutes   127.0.0.1:18083->80/tcp, 127.0.0.1:18443->443/tcp
+ Container rikkei-ss11-bai03-backend Stopping
+ Container rikkei-ss11-bai03-frontend Stopping
+ Container rikkei-ss11-bai03-frontend Stopped
+ Container rikkei-ss11-bai03-frontend Removing
+ Container rikkei-ss11-bai03-backend Stopped
+ Container rikkei-ss11-bai03-backend Removing
+ Container rikkei-ss11-bai03-backend Removed
+ Container rikkei-ss11-bai03-frontend Removed
+ Container rikkei-ss11-bai03-nginx Stopping
+ Container rikkei-ss11-bai03-nginx Stopped
+ Container rikkei-ss11-bai03-nginx Removing
+ Container rikkei-ss11-bai03-nginx Removed
+ Network rikkei-ss11-bai03_default Removing
+ Network rikkei-ss11-bai03_default Removed
+Remaining assignment containers:
+Remaining assignment networks:
+Listening on assignment host ports:
+Other workloads left unchanged by this exercise:
+rikkei-ss17-bai02-logstash | Up 5 minutes
+rikkei-ss17-bai02-elasticsearch | Up 6 minutes (healthy)
+rikkei-ss15-bai01-prometheus | Exited (0) 6 minutes ago
+rikkei-ss17-bai01-kibana | Exited (0) 56 minutes ago
+rikkei-ss17-bai01-elasticsearch | Exited (143) 56 minutes ago
+rikkei-ss15-bai01-grafana | Exited (2) 6 minutes ago
+mam-flash-mssql | Up 2 hours

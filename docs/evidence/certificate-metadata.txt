@@ -1,0 +1,17 @@
+Certificate metadata recorded at 2026-12-26 13:06:14 UTC
+subject=C=VN, O=Rikkei DevOps Lab (Educational), CN=api.my-ecommerce.test
+issuer=C=VN, O=Rikkei DevOps Lab (Educational), CN=Rikkei SS11 Bai03 Local Educational CA
+notBefore=Dec 26 12:35:20 2026 GMT
+notAfter=Jan 25 12:35:20 2027 GMT
+serial=9C769117DE5E756D43F4C82D7FE77803
+X509v3 Subject Alternative Name:
+    DNS:api.my-ecommerce.test
+sha256 Fingerprint=AD:98:99:15:A9:DC:53:AD:02:51:92:10:B6:CB:95:6F:18:F6:54:7C:8B:25:6E:DA:2B:FC:D6:DC:07:EA:E9:7B
+subject=C=VN, O=Rikkei DevOps Lab (Educational), CN=api.my-ecommerce.test
+issuer=C=VN, O=Rikkei DevOps Lab (Educational), CN=Rikkei SS11 Bai03 Local Educational CA
+Verification: OK
+Verified peername: api.my-ecommerce.test
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+Issuer is a local educational CA, NOT Lets Encrypt. No private key data recorded.

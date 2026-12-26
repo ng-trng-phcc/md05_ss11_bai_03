@@ -1,0 +1,13 @@
+# Root's personal crontab (`sudo crontab -e`) syntax:
+# No username field — executes twice daily at 03:17 and 15:17.
+# Certbot checks each managed lineage and renews only when due.
+# Verify /usr/bin/certbot matches the actual installed binary path.
+17 3,15 * * * /usr/bin/certbot renew --quiet
+
+# /etc/cron.d/ drop-in file syntax (note the additional `root` username field):
+# 17 3,15 * * * root /usr/bin/certbot renew --quiet
+#
+# Do NOT enable a cron job and a redundant systemd certbot.timer simultaneously.
+# Prefer the packaged renewal mechanism for the installed Certbot variant.
+# Never schedule `certbot renew --force-renewal`: repeated forced issuance
+# wastes CA resources and can trigger Let's Encrypt rate limits.

@@ -1,0 +1,162 @@
+# Rikkei DevOps / Module 05 / Session 11 / Exercise 03
+# Part A is actual execution on openSUSE; Part B is Ubuntu reference only.
+# No tokens, credentials, private keys or unrelated history are recorded.
+
+================================================================================
+PART A — ACTUAL EXECUTED LABORATORY COMMANDS
+================================================================================
+
+# Preflight / session-local rootless Docker
+cat /etc/os-release
+git --version
+gh --version
+gh auth status
+gh api user --jq .login
+export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+docker version
+docker info
+docker compose version
+openssl version
+curl --version
+free -h
+df -h /home/white_ember
+ss -ltnp
+docker ps -a
+virsh -c qemu:///system list --all
+docker context show
+
+# Previous assignment inspection (read-only)
+git -C /home/white_ember/DevOps-Lab/md05_ss11_bai_01 rev-parse HEAD
+git -C /home/white_ember/DevOps-Lab/md05_ss11_bai_02 rev-parse HEAD
+git -C /home/white_ember/DevOps-Lab/md05_ss11_bai_01 status --short
+git -C /home/white_ember/DevOps-Lab/md05_ss11_bai_02 status --short
+git -C /home/white_ember/DevOps-Lab/md05_ss11_bai_02 archive 0e890761a3bdb9a4b7d873a1f5657f78330c1971 frontend backend | tar -x -C /home/white_ember/DevOps-Lab/md05_ss11_bai_03
+
+# Lab preparation, certificates and Compose
+cd /home/white_ember/DevOps-Lab/md05_ss11_bai_03
+chmod +x certbot/*.sh scripts/*.sh
+cp .env.example .env
+./scripts/generate-lab-certificates.sh
+openssl x509 -in certificates/lab/server.crt -noout -subject -issuer -dates -serial -ext subjectAltName
+docker compose -p rikkei-ss11-bai03 config -q
+docker compose -p rikkei-ss11-bai03 up -d --build
+docker compose -p rikkei-ss11-bai03 exec -T nginx nginx -v
+docker compose -p rikkei-ss11-bai03 exec -T nginx nginx -t
+docker compose -p rikkei-ss11-bai03 exec -T nginx netstat -tlnp
+docker compose -p rikkei-ss11-bai03 ps
+
+# HTTP redirect with actual response
+curl --noproxy '*' -i --resolve api.my-ecommerce.test:18083:127.0.0.1 \
+  'http://api.my-ecommerce.test:18083/api/health?source=test'
+
+# Actual TLS/frontend/backend/headers checks (no -k / --insecure)
+curl --noproxy '*' -v --cacert certificates/lab/ca.crt \
+  --resolve api.my-ecommerce.test:18443:127.0.0.1 \
+  https://api.my-ecommerce.test:18443/
+curl --noproxy '*' -v --cacert certificates/lab/ca.crt \
+  --resolve api.my-ecommerce.test:18443:127.0.0.1 \
+  https://api.my-ecommerce.test:18443/api/health
+curl --noproxy '*' -sS --cacert certificates/lab/ca.crt \
+  --resolve api.my-ecommerce.test:18443:127.0.0.1 \
+  https://api.my-ecommerce.test:18443/api/request-info
+
+# Certificate detail/live handshake
+openssl x509 -in certificates/lab/server.crt -noout -subject -issuer -dates -serial -ext subjectAltName
+openssl x509 -in certificates/lab/server.crt -noout -fingerprint -sha256
+openssl s_client -connect 127.0.0.1:18443 -servername api.my-ecommerce.test \
+  -verify_hostname api.my-ecommerce.test -verify_return_error \
+  -CAfile certificates/lab/ca.crt </dev/null
+
+# Controlled negative verification
+curl --noproxy '*' --resolve api.my-ecommerce.test:18443:127.0.0.1 \
+  https://api.my-ecommerce.test:18443/
+curl --noproxy '*' --cacert certificates/lab/ca.crt \
+  --resolve wrong.my-ecommerce.test:18443:127.0.0.1 \
+  https://wrong.my-ecommerce.test:18443/
+
+# Automated assertions (actual output stored in docs/verification-results.md)
+./scripts/verify-https.sh
+
+# Evidence (each number 01..12 ran in assignment-only Kitty; grim captured its surface)
+# Representative actual invocation (repeat for each evidence number):
+env -u KITTY_PID -u KITTY_WINDOW_ID -u KITTY_PUBLIC_KEY kitty --detach -c NONE \
+  --class rikkei-ss11-bai03-evidence --title 'SS11-03 Evidence 01' \
+  --start-as fullscreen -o font_size=11 -o shell_integration=disabled \
+  -o confirm_os_window_close=0 bash -c \
+  'sleep 1; clear; bash scripts/evidence-screen.sh 01; sleep 20'
+# Surface identifier was read from hyprctl clients -j; actual values vary per window.
+# grim -T <assignment-window-stableId> homework/session_11/exercise_03/<evidence-name>.png
+sha256sum homework/session_11/exercise_03/*.png > homework/session_11/exercise_03/screenshots.sha256
+
+# Cleanup assignment-only temporary infrastructure after evidence
+docker compose -p rikkei-ss11-bai03 down --remove-orphans
+
+# Repository-local identity / audited GitHub submission
+git init -b main
+git config user.name 'ng.trgg.phcc'
+git config user.email 'phuockt04062005@gmail.com'
+git add -A
+git diff --cached --check
+git diff --cached --name-only
+git commit -m '26-12-26 | md05_ss11_bài_03'
+gh repo create ng-trng-phcc/md05_ss11_bai_03 --public --source . --remote origin
+git push -u origin main
+git tag ss11-bai-03
+git push origin ss11-bai-03
+# Complete asset list and remote verification commands: scripts/verify-publication.py
+# gh release create ss11-bai-03 <26 explicit assets> --verify-tag --title <required title> --notes-file <audited release notes>
+
+================================================================================
+PART B — UBUNTU VPS DEPLOYMENT REFERENCE (NOT EXECUTED)
+================================================================================
+
+sudo apt update
+sudo apt install -y nginx
+sudo apt install -y certbot python3-certbot-nginx
+certbot --version
+sudo certbot plugins
+nginx -v
+
+# Review target first; do not overwrite existing Nginx sites
+sudo test ! -e /etc/nginx/sites-available/api.my-ecommerce.com
+sudo test ! -e /etc/nginx/sites-enabled/api.my-ecommerce.com
+sudo install -m 0644 nginx/production/http-only.conf /etc/nginx/sites-available/api.my-ecommerce.com
+sudo ln -s /etc/nginx/sites-available/api.my-ecommerce.com /etc/nginx/sites-enabled/api.my-ecommerce.com
+sudo nginx -t
+sudo systemctl reload nginx
+
+# Required authorized issuance command
+sudo certbot --nginx -d api.my-ecommerce.com --redirect
+
+# Non-interactive reference (placeholder email)
+sudo certbot --nginx -d api.my-ecommerce.com --redirect \
+  --email YOUR_AUTHORIZED_EMAIL --agree-tos --non-interactive
+
+# Manual certificate-only alternative
+sudo certbot certonly --nginx -d api.my-ecommerce.com
+sudo certbot certificates
+
+# After real certificate files exist, install manual HTTPS config and reload
+sudo install -m 0644 nginx/production/https.conf /etc/nginx/sites-available/api.my-ecommerce.com
+sudo nginx -t
+sudo systemctl reload nginx
+
+# Existing scheduler inspection / preferred systemd timer
+systemctl list-timers --all | grep certbot
+systemctl status certbot.timer
+systemctl cat certbot.timer
+systemctl cat certbot.service
+sudo systemctl enable --now certbot.timer
+systemctl list-timers --all certbot.timer
+sudo journalctl -u certbot.service
+
+# Cron alternative — choose this OR the packaged timer
+sudo crontab -e
+# 17 3,15 * * * /usr/bin/certbot renew --quiet
+
+# Deploy hook installation (manual Nginx path)
+sudo install -m 0755 certbot/deploy-hook-reload-nginx.sh \
+  /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+
+# Dry-run against staging; requires authorized working lineage
+sudo certbot renew --dry-run

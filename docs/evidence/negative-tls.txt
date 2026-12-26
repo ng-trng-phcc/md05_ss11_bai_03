@@ -1,0 +1,34 @@
+Executed at 2026-12-26 13:03:04 UTC
+$ curl --noproxy "*" --resolve api.my-ecommerce.test:18443:127.0.0.1 https://api.my-ecommerce.test:18443/
+curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+Trust-negative exit code: 60 (expected 60)
+$ curl --cacert certificates/lab/ca.crt --resolve wrong.my-ecommerce.test:18443:127.0.0.1 https://wrong.my-ecommerce.test:18443/
+curl: (60) SSL: no alternative certificate subject name matches target hostname 'wrong.my-ecommerce.test'
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+Hostname-negative exit code: 60 (expected 60)
+$ curl with authorized local CA and matching hostname
+{
+  "service": "api-gateway",
+  "status": "ok",
+  "upstream": "rikkei-ss11-bai03-backend",
+  "listen": "http://127.0.0.1:8080",
+  "method": "GET",
+  "path": "/api/health",
+  "query": {},
+  "peerAddress": "127.0.0.1",
+  "headers": {
+    "host": "api.my-ecommerce.test",
+    "x-real-ip": "172.19.0.1",
+    "x-forwarded-for": "172.19.0.1",
+    "x-forwarded-proto": "https"
+  }
+}

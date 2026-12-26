@@ -1,0 +1,21 @@
+Bounded service readiness:         PASS
+Lab certificate files:             PASS
+Nginx configuration:               PASS
+HTTP listener:                     PASS
+HTTPS listener:                    PASS
+HTTP-to-HTTPS redirect:            PASS
+Redirect target HTTPS + host:      PASS
+Redirect without loop:             PASS
+Certificate validity and purpose:  PASS
+Redirect path and query:           PASS
+TLS certificate chain:             PASS
+TLS hostname verification:         PASS
+HTTPS frontend access:             PASS
+HTTPS API Gateway access:          PASS
+Forwarded HTTPS protocol:          PASS
+
+Certificate issuer: issuer=C=VN, O=Rikkei DevOps Lab (Educational), CN=Rikkei SS11 Bai03 Local Educational CA
+Let's Encrypt issuance: NOT EXECUTED
+Certbot renewal dry-run: NOT EXECUTED
+
+Overall laboratory verification: PASS
